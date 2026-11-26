@@ -66,7 +66,14 @@ It asks you to log in (use your Claude account; on a server without a browser it
 link to open on your laptop). Claude automatically reads `CLAUDE.md` in this folder, so it
 already knows what the project is. Type `/exit` to leave.
 
-Python packages for the helper scripts: `pip install numpy pycocotools`
+Python packages for the helper scripts — use a virtual environment (Ubuntu blocks
+system-wide `pip install`):
+
+```bash
+python3 -m venv .venv              # once (if it fails: sudo apt install python3-venv)
+source .venv/bin/activate          # in every new terminal
+pip install -r eval/requirements.txt
+```
 
 ## Step 2 — Put the data in
 

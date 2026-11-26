@@ -7,3 +7,4 @@ __pycache__/
 *.pt
 *.ckpt
 annotation/to_label/
+.venv/

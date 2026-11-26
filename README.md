@@ -74,7 +74,7 @@ python3 -m venv .venv              # once (if it fails: sudo apt install python3
 source .venv/bin/activate          # in every new terminal
 pip install -r eval/requirements.txt
 ```
-
+ 
 ## Step 2 — Put the data in
 
 You need four things in `data/` (exact layout in `data/README.md`):

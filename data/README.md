@@ -2,7 +2,7 @@
 
 Use the BOP dataset layout so the upstream methods can read it with minimal glue:
 
-```
+``` 
 data/
   models/
     obj_000001.ply ...      # CAD meshes, units = millimetres

@@ -7,8 +7,9 @@ time, no training on our parts) unless noted. Verify repo links and licences bef
 
 | ID | Method | Inputs | Proposals | Matching | Code | Status |
 |---|---|---|---|---|---|---|
-| noctis | NOCTIS (our current) | RGB, CAD templates | SAM / GroundedSAM | DINOv2-style descriptors, semantic + appearance | existing local code: `../noctis_acrambly` | todo |
-| cnos | CNOS (CVPR-W 2023) — BOP's default 2D detections | RGB, CAD templates | SAM or FastSAM | DINOv2 cls-token similarity | github.com/nv-nguyen/cnos — an adapted copy already exists in `../cnos_acrambly` (check with the human what was changed) | todo |
+| noctis | NOCTIS (our current baseline, AICOR Uni Bremen) | RGB, CAD templates | Grounded-SAM 2 | DINOv2 cls + patch features, cyclic thresholding | github.com/code-iai/noctis (install fresh, unmodified) | todo |
+| dnoctis | Depth-NOCTIS (BMVC 2025 workshop) — NOCTIS + depth | RGB-D, CAD templates | Grounded-SAM 2 | as NOCTIS + depth cues | check whether code is public (same authors, code-iai) | todo |
+| cnos | CNOS (CVPR-W 2023) — BOP's default 2D detections | RGB, CAD templates | SAM or FastSAM | DINOv2 cls-token similarity | github.com/nv-nguyen/cnos (install fresh) | todo |
 | sam6d | SAM-6D, Instance Segmentation Model (ISM) only | RGB-D, CAD templates | SAM / FastSAM | semantic + appearance + geometric score | github.com/JiehongLin/SAM-6D | todo |
 | nids | NIDS-Net | RGB, CAD templates (or real refs) | Grounding DINO + SAM | foreground-feature averaging + weight adapter | search: "NIDS-Net instance detection segmentation" | todo |
 | muse | MUSE (2025) — ranked 1st in BOP 2025 2D tracks, training-free | RGB, CAD multi-view templates | 2D proposals | uncertainty-aware similarity | arXiv 2510.17866 — check for code release | todo |

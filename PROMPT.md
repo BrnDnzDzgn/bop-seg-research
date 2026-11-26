@@ -4,6 +4,7 @@ are your memory.
 1. Read `program.md` (rules), `fix_plan.md` (what's next), `METHODS.md` (method status),
    the end of `research_log.md` and the last 10 rows of `experiments/results.tsv`.
 2. Pick the **single** highest-priority unchecked item in `fix_plan.md`.
+   - If the item is to get a method running, follow `METHOD_ONBOARDING.md` step by step.
    - If all Phase 1 items are done or blocked, switch to Phase 2: run ONE research
      experiment as described in `program.md`.
 3. Do that one thing. Verify it actually worked (the run finished, the output file exists and

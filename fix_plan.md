@@ -13,12 +13,13 @@ object_names.json, ground truth + splits, config/dataset.yaml.)
       methods that render templates use the same views) — or document each method's own renderer
 
 ### Baselines (E001–E006)
-- [ ] E001 NOCTIS baseline — wrap existing code in `methods/noctis/run.sh`, evaluate on dev
+- [ ] E001 NOCTIS baseline — install from github.com/code-iai/noctis, wrap in `methods/noctis/run.sh`, evaluate on dev
 - [ ] E002 CNOS + SAM
 - [ ] E003 CNOS + FastSAM
 - [ ] E004 SAM-6D Instance Segmentation Model (ISM), RGB-D
 - [ ] E005 NIDS-Net
 - [ ] E006 MUSE (check whether code/weights are public first; if not → `blocked`)
+- [ ] E006b Depth-NOCTIS (RGB-D; check whether code is public first)
 
 ### First comparison
 - [ ] Write comparison table (AP, AP50, AP_small, per-object AP, s/img, VRAM) into

@@ -40,3 +40,17 @@ matched to BOP predictions:
 
 You don't write `gt/gt_coco.json` or `splits/` by hand: follow step 4 in the main README
 (`tools/prepare_annotation.py` → CVAT → `tools/cvat_to_gt.py`).
+
+## How `models/` was made (23 objects)
+
+Source meshes (metres, vertex-coloured): the 12 airplane parts from
+`~/Downloads/datasets/airplane/colored/` and 11 bolts/nuts/holders from
+`~/Downloads/battat/colored/`. Ids 1–12 = airplane parts, 13–23 = battat extras.
+
+```bash
+O=~/Downloads/datasets/airplane/colored; N=~/Downloads/battat/colored; M=""
+for n in BottomWing Chassis FrontWheel MotorGrill Propeller RearWheelLeft RearWheelRight RearWing TopWing UnderBody UpperBody Window; do M="$M $O/$n/$n.ply"; done
+for n in Airplane_vertical_holder Bolt BoltHolder HolderBottomWing HolderTopWing HolderUnderBody HolderUpperBody HolderWindow Nut Plane_horizontal_holder Plane_horizontal_holder_tall; do M="$M $N/$n/$n.ply"; done
+python tools/convert_models.py --scale 1000 --models $M
+```
+Add new models at the end of the list so existing ids stay the same.

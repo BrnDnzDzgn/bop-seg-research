@@ -8,11 +8,12 @@ splits:
   dev: data/splits/dev.txt
   test: data/splits/test.txt   # human only
 camera: orbbec_<model>          # e.g. Femto Bolt / Astra 2
-image_size: [1280, 720]
+image_size: [1920, 1080]     # from rosbag RGB, fx≈1117 fy≈1117 cx≈950.6 cy≈527.6
 depth_available: true
 
 compute:
-  machine: <hostname or cluster>
-  gpu: <e.g. RTX 4090 24GB>
-  cuda: <e.g. 12.1>
+  machine: ai-00030 (lab PC, Ubuntu, shared desktop — Xorg/GNOME/Firefox use ~0.8 GB VRAM)
+  gpu: NVIDIA GeForce RTX 3080 10GB   # ~9 GB usable; prefer smaller backbones (e.g. SAM ViT-L/FastSAM) if OOM
+  cuda: driver 580.196.07, supports CUDA <= 13.0; each conda env brings its own CUDA runtime
+  disk_free_gb: 1400
   max_minutes_per_run: 30       # agent should abort runs longer than this

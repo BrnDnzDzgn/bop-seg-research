@@ -3,6 +3,8 @@
 - Reads scene/frame ids from file names made by prepare_annotation.py (s000001_f000123.png)
 - Maps CVAT label names to object ids via data/object_names.json
 - Converts polygons and CVAT mask RLEs (exported as iscrowd=1) to normal instance masks
+- Parts without a CAD model in data/models/ (obj_XXXXXX.ply) are left out of the GT, because
+  no method can predict them yet. Re-run this script after adding their models.
 
 Usage:
   python tools/cvat_to_gt.py path/to/instances_default.json --test-scenes 3 4
@@ -43,6 +45,9 @@ def main():
     if unknown:
         raise SystemExit(f"CVAT labels not in data/object_names.json: {sorted(unknown)}")
 
+    has_model = {i for i in name_to_obj.values() if (ROOT / "data" / "models" / f"obj_{i:06d}.ply").exists()}
+    skipped = {}
+
     images, id_map, dev, test = [], {}, [], []
     for im in src["images"]:
         m = NAME_RE.search(Path(im["file_name"]).stem)
@@ -59,6 +64,10 @@ def main():
     for ann in src["annotations"]:
         if not ann.get("segmentation"):
             continue  # box-only annotation: no mask
+        name = cvat_cat[ann["category_id"]]
+        if name_to_obj[name] not in has_model:
+            skipped[name] = skipped.get(name, 0) + 1
+            continue
         iid, h, w = id_map[ann["image_id"]]
         rle = to_rle(ann["segmentation"], h, w)
         area = int(mask_utils.area(rle))
@@ -70,7 +79,7 @@ def main():
                      "segmentation": rle, "area": area,
                      "bbox": [float(x) for x in mask_utils.toBbox(rle)], "iscrowd": 0})
 
-    cats = [{"id": i, "name": n} for n, i in sorted(name_to_obj.items(), key=lambda x: x[1])]
+    cats = [{"id": i, "name": n} for n, i in sorted(name_to_obj.items(), key=lambda x: x[1]) if i in has_model]
     (ROOT / "data" / "gt").mkdir(parents=True, exist_ok=True)
     (ROOT / "data" / "gt" / "gt_coco.json").write_text(json.dumps(
         {"images": images, "annotations": anns, "categories": cats}))
@@ -83,6 +92,8 @@ def main():
         per_obj[x["category_id"]] = per_obj.get(x["category_id"], 0) + 1
     print(f"{len(images)} images ({len(dev)} dev, {len(test)} test), {len(anns)} masks")
     print("masks per object:", {next(c['name'] for c in cats if c['id'] == k): v for k, v in sorted(per_obj.items())})
+    if skipped:
+        print("left out (no CAD model in data/models yet):", skipped)
     if not test:
         print("WARNING: no test split. Pass --test-scenes to hold out some recordings.")
 

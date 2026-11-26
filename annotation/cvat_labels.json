@@ -1,0 +1,94 @@
+[
+  {
+    "name": "BottomWing",
+    "attributes": []
+  },
+  {
+    "name": "Chassis",
+    "attributes": []
+  },
+  {
+    "name": "FrontWheel",
+    "attributes": []
+  },
+  {
+    "name": "MotorGrill",
+    "attributes": []
+  },
+  {
+    "name": "Propeller",
+    "attributes": []
+  },
+  {
+    "name": "RearWheelLeft",
+    "attributes": []
+  },
+  {
+    "name": "RearWheelRight",
+    "attributes": []
+  },
+  {
+    "name": "RearWing",
+    "attributes": []
+  },
+  {
+    "name": "TopWing",
+    "attributes": []
+  },
+  {
+    "name": "UnderBody",
+    "attributes": []
+  },
+  {
+    "name": "UpperBody",
+    "attributes": []
+  },
+  {
+    "name": "Window",
+    "attributes": []
+  },
+  {
+    "name": "Airplane_vertical_holder",
+    "attributes": []
+  },
+  {
+    "name": "Bolt",
+    "attributes": []
+  },
+  {
+    "name": "BoltHolder",
+    "attributes": []
+  },
+  {
+    "name": "HolderBottomWing",
+    "attributes": []
+  },
+  {
+    "name": "HolderTopWing",
+    "attributes": []
+  },
+  {
+    "name": "HolderUnderBody",
+    "attributes": []
+  },
+  {
+    "name": "HolderUpperBody",
+    "attributes": []
+  },
+  {
+    "name": "HolderWindow",
+    "attributes": []
+  },
+  {
+    "name": "Nut",
+    "attributes": []
+  },
+  {
+    "name": "Plane_horizontal_holder",
+    "attributes": []
+  },
+  {
+    "name": "Plane_horizontal_holder_tall",
+    "attributes": []
+  }
+]

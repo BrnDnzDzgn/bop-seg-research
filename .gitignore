@@ -1,0 +1,9 @@
+methods/*/upstream/
+experiments/*/predictions.json
+logs/
+data/scenes/
+__pycache__/
+*.pth
+*.pt
+*.ckpt
+annotation/to_label/
